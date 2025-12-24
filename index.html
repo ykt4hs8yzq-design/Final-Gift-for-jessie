@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>We’ve Been Together</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ffd4e7, #ffecc7);
+        overflow-x: hidden;
+        color: #4a2a2a;
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: rgba(255, 87, 122, 0.7);
+        font-size: 22px;
+        animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-800px) scale(1.4); opacity: 0; }
+    }
+
+    /* Section transition */
+    section {
+        min-height: 100vh;
+        padding: 60px 25px;
+        display: none;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        animation: fadeSlide 0.9s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+        0% { opacity: 0; transform: translateY(40px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 34px;
+        margin-bottom: 20px;
+        color: #b3003c;
+        animation: fadeSlide 1s ease;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        animation: fadeSlide 1.2s ease;
+    }
+
+    /* Button */
+    .btn {
+        padding: 12px 28px;
+        border-radius: 12px;
+        background: #ff4f7a;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transition: 0.25s;
+        animation: fadeSlide 1.3s ease;
+    }
+    .btn:hover { transform: scale(1.06); }
+
+    /* Typing Effect */
+    .typing {
+        border-right: 3px solid #ff4f7a;
+        white-space: nowrap;
+        width: 0;
+        overflow: hidden;
+        animation: typing 4s steps(40) forwards, blink .8s infinite;
+    }
+
+    @keyframes typing {
+        from { width: 0; }
+        to { width: 100%; }
+    }
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+
+    /* Photos Collage */
+    .photos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        max-width: 650px;
+        margin: 25px auto 40px;
+        animation: fadeSlide 1.4s ease;
+    }
+    .photos img {
+        width: 100%;
+        height: 100%;
+        border-radius: 16px;
+        object-fit: cover;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Flower cards */
+    .flowers {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+        animation: fadeSlide 1.4s ease;
+    }
+    .flower {
+        width: 160px;
+        padding: 16px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .flower:hover {
+        transform: translateY(-8px) scale(1.06);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+    }
+    .flower img {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    #flowerMessage {
+        font-size: 20px;
+        margin-top: 25px;
+        font-weight: 600;
+        color: #b3003c;
+        min-height: 70px;
+        animation: fadeSlide 1.4s ease;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgm" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("click", () => {
+    let music = document.getElementById("bgm");
+    music.volume = 0.4;
+    music.play().catch(()=>{});
+}, { once: true });
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.innerHTML = "❤";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 600);
+</script>
+
+
+<!-- PAGE 1 -->
+<section id="page1" style="display:flex;">
+    <h1 class="typing">Hi mahal… I made something for you 💛</h1>
+    <p>Soft, sweet, playful… gaya ng love ko sayo.</p>
+    <a class="btn" onclick="next('page2')">Continue</a>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+    <h1>We’ve Been Together 💕</h1>
+    <p>Our smiles, our moments — lahat ng ‘to mahalaga sa'kin.</p>
+
+    <div class="photos">
+        <img src="pic1.jpg">
+        <img src="pic2.jpg">
+        <img src="pic3.jpg">
+        <img src="pic4.jpg">
+    </div>
+
+    <a class="btn" onclick="next('page3')">Next</a>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+    <h1>I picked flowers for you, mahal 🌸</h1>
+    <p>Choose one…</p>
+
+    <div class="flowers">
+        <div class="flower" onclick="pick('wrong')">
+            <img src="white-rose.jpg"><p>White Rose</p>
+        </div>
+        <div class="flower" onclick="pick('wrong')">
+            <img src="sunflower.jpg"><p>Sunflower</p>
+        </div>
+        <div class="flower" onclick="pick('wrong')">
+            <img src="tulips.jpg"><p>Tulips</p>
+        </div>
+        <div class="flower" onclick="pick('right')">
+            <img src="pink-rose.jpg"><p>Pink Rose</p>
+        </div>
+    </div>
+
+    <div id="flowerMessage"></div>
+
+    <a class="btn" onclick="next('page4')">Next</a>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4">
+    <h1>How real we feel… 💗</h1>
+    <p>How real we feel even na malayo tayo sa isa’t isa.  
+    Ramdam ko pa rin ang love mo, always.</p>
+
+    <a class="btn" onclick="next('page5')">Next</a>
+</section>
+
+<!-- PAGE 5 FINAL -->
+<section id="page5">
+    <h1>My Message For You 🌙</h1>
+
+    <p style="max-width:800px; margin:auto; font-size:19px;">
+        1. Hi mahal, Merry Christmas.  
+        Thank you for another year na mas lalo tayong tumibay. <br><br>
+        Sana maging okay na tayo, and I believe  
+        na kahit anong problema dumating sa’tin,  
+        kaya nating lampasan — kasi mahal natin ang isa’t isa.  
+        <br><br>
+        For now, eto muna gift ko sayo.  
+        Best effort 'to — ginawa ko talaga lahat.  
+        <br><br>
+        I love you so much…  
+        and I miss you.
+    </p>
+</section>
+
+<script>
+function next(id) {
+    document.querySelectorAll("section").forEach(s => s.style.display = "none");
+    document.getElementById(id).style.display = "flex";
+}
+
+function pick(choice) {
+    const msg = document.getElementById("flowerMessage");
+
+    if (choice === "right") {
+        msg.innerHTML = "Eto na mahal… alam kong gusto mo ’to eh 🌸💗";
+    } else {
+        msg.innerHTML = "Oh bakit ayaw? 😆 Hindi mo naman gusto yan mahal.";
+    }
+}
+</script>
+
+</body>
+</html>
